@@ -19,6 +19,7 @@ describe("the packed manifest", () => {
       [
         "@documentdrivendx/umf-schema-browser",
         "@tanstack/react-query",
+        "mermaid",
         "@axe-core/playwright",
         "@playwright/test",
         "react",
@@ -45,6 +46,7 @@ describe("the packed manifest", () => {
       "react-dom",
       "@tanstack/react-query",
       "@documentdrivendx/umf-schema-browser",
+      "mermaid",
     ]) {
       expect(declared, name).toHaveProperty([name]);
     }

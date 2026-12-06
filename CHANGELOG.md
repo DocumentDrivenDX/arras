@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Graph Browser: fenced `mermaid` blocks in `markdown` values are drawn as diagrams (Mermaid 12.4.1, strict,
+  lazy-loaded from the host's own files, light and dark, source under a disclosure, code block on failure). The
+  packed `@documentdrivendx/arras-ui` now depends on `mermaid`. See ADR-032.
+
 ## 0.8.1 — the static host ships in the package, and markdown list continuation
 
 - Packaging: `@documentdrivendx/arras-ui` now has a `./static` export (`createStaticClient`, `loadStore`,

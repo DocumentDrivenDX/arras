@@ -52,6 +52,7 @@
     "@tanstack/react-query": "^5.104.0",
     "@vitejs/plugin-react": "^6.1.1",
     "graphql": "16.11.0",
+    "mermaid": "12.4.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "tailwindcss": "^4.3.3",
@@ -62,8 +63,12 @@
     "@playwright/test": "1.63.0"
   },
   "peerDependenciesMeta": {
-    "@axe-core/playwright": { "optional": true },
-    "@playwright/test": { "optional": true }
+    "@axe-core/playwright": {
+      "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

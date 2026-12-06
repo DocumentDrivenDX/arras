@@ -14,6 +14,7 @@ const external = [
   /^react-dom($|\/)/,
   /^@tanstack\/react-query($|\/)/,
   /^@documentdrivendx\/umf-schema-browser($|\/)/,
+  /^mermaid($|\/)/, // lazy-loaded diagrams (MermaidBlock): a dependency of the package, split by the host's bundler
   "node:fs",
   "node:module",
   "node:os",

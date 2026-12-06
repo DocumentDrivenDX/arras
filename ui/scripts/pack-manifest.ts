@@ -59,6 +59,7 @@ export function packedManifest(
       "@documentdrivendx/umf-schema-browser":
         source.dependencies["@documentdrivendx/umf-schema-browser"],
       "@tanstack/react-query": source.dependencies["@tanstack/react-query"],
+      mermaid: source.dependencies.mermaid,
     },
     peerDependencies: {
       react: source.dependencies.react,

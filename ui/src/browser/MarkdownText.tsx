@@ -2,6 +2,7 @@
 // The `markdown` format drawn as React elements (CONTRACT-010 A, ADR-032). The tree comes from `markdown.ts`,
 // which makes nothing of the text that is not one of a closed set of elements; no HTML string is built or set.
 import type { ReactNode } from "react";
+import { MermaidBlock } from "./MermaidBlock";
 import { type Block, type Inline, parseMarkdown } from "./markdown";
 
 function inline(nodes: Inline[]): ReactNode[] {
@@ -55,6 +56,7 @@ function block(b: Block): ReactNode {
     case "ol":
       return <ol key={b.id}>{rows(b)}</ol>;
     case "code":
+      if (b.lang === "mermaid") return <MermaidBlock key={b.id} source={b.v} />;
       return (
         <pre key={b.id} className="gb-md-code">
           <code>{b.v}</code>

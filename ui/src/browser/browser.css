@@ -1443,3 +1443,30 @@ li.gb-rel-removable > .gb-rel-row {
   display: grid;
   gap: 8px;
 }
+.gb-md-diagram {
+  margin: 0 0 0.8em;
+}
+.gb-md-diagram-view {
+  padding: 8px 12px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.gb-md-diagram-view svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.gb-md-diagram > details {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.gb-md-diagram > details > summary {
+  cursor: pointer;
+  color: var(--fg-muted);
+}
+.gb-md-diagram > details > pre {
+  margin: 6px 0 0;
+}

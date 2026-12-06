@@ -109,3 +109,26 @@ test("a Markdown body is drawn as elements, and the page is accessible", async (
     .analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
+
+test("a fenced mermaid block is drawn as a diagram from the host's own files, and a broken one stays code", async ({
+  page,
+}) => {
+  await page.route("**/synthetic.graph.json", async (route) => {
+    const res = await route.fetch();
+    const text = (await res.text()).replaceAll(
+      "## Summary",
+      "## Summary\\n\\n```mermaid\\n%% id: ingest-flow\\nflowchart LR\\n  A[Source] --> B[Ingest]\\n```\\n\\n```mermaid\\n%% id: broken\\nflowchart LR\\n  A -->\\n```\\n\\n",
+    );
+    await route.fulfill({ response: res, body: text });
+  });
+  await page.goto("/synthetic/#/explore/synthetic/Doc/doc-0001");
+  const diagram = page.getByRole("img", { name: "Diagram: ingest flow" });
+  await expect(diagram.locator("svg")).toBeVisible();
+  await expect(page.locator('.gb-md-diagram[data-diagram="source"] pre')).toContainText("A -->");
+  await page.locator(".gb-md-diagram details > summary").first().click();
+  await expect(page.locator(".gb-md-diagram details pre").first()).toContainText("flowchart LR");
+  const r = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+});
