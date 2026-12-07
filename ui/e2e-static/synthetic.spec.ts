@@ -110,23 +110,47 @@ test("a Markdown body is drawn as elements, and the page is accessible", async (
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
-test("a fenced mermaid block is drawn as a diagram from the host's own files, and a broken one stays code", async ({
+const VISUAL = `umf: "0.10.0"
+id: visual:ingest-flow
+vocabularies: {umf.visual: {version: "1.0.0"}}
+extensions:
+  umf.visual:
+    id: ingest-flow
+    kind: flow
+    form: network
+    question: How does data reach the store?
+    title: Ingest flow
+    nodes:
+      - {id: source, label: Source, role: external}
+      - {id: ingest, label: Ingest, role: own}
+      - {id: store, label: Store, role: store}
+    edges:
+      - {id: e1, from: source, to: ingest, kind: data}
+      - {id: e2, from: ingest, to: store, kind: data}
+modules: []
+`;
+
+test("a fenced umf-visual block is drawn as a diagram from the host's own files, and an invalid one stays code", async ({
   page,
 }) => {
+  const fence = (body: string) => `${"`".repeat(3)}umf-visual\n${body}${"`".repeat(3)}`;
+  const section = `## Summary\n\n${fence(VISUAL)}\n\n${fence("not: a visual\n")}\n\n`;
   await page.route("**/synthetic.graph.json", async (route) => {
     const res = await route.fetch();
     const text = (await res.text()).replaceAll(
-      "## Summary",
-      "## Summary\\n\\n```mermaid\\n%% id: ingest-flow\\nflowchart LR\\n  A[Source] --> B[Ingest]\\n```\\n\\n```mermaid\\n%% id: broken\\nflowchart LR\\n  A -->\\n```\\n\\n",
+      "## Summary\\n\\n",
+      JSON.stringify(section).slice(1, -1),
     );
     await route.fulfill({ response: res, body: text });
   });
   await page.goto("/synthetic/#/explore/synthetic/Doc/doc-0001");
-  const diagram = page.getByRole("img", { name: "Diagram: ingest flow" });
-  await expect(diagram.locator("svg")).toBeVisible();
-  await expect(page.locator('.gb-md-diagram[data-diagram="source"] pre')).toContainText("A -->");
+  const diagram = page.getByRole("img", { name: "Diagram: Ingest flow" });
+  await expect(diagram.locator("svg")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.gb-md-diagram[data-diagram="source"] pre')).toContainText(
+    "not: a visual",
+  );
   await page.locator(".gb-md-diagram details > summary").first().click();
-  await expect(page.locator(".gb-md-diagram details pre").first()).toContainText("flowchart LR");
+  await expect(page.locator(".gb-md-diagram details pre").first()).toContainText("kind: flow");
   const r = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

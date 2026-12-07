@@ -3,7 +3,7 @@
 // subset of Markdown read into a small tree that `MarkdownText` draws as React elements. Nothing here makes
 // markup out of text: raw HTML is text, an image is its alt text, and a link is kept only if it is an
 // `http`, `https` or `mailto` address with no credentials in it. The subset is: ATX headings, paragraphs,
-// bullet and numbered lists (nested by indentation), pipe tables, fenced code (its language is kept; the reader draws `mermaid` as a diagram), block quotes, thematic breaks,
+// bullet and numbered lists (nested by indentation), pipe tables, fenced code (its language is kept; the reader draws `umf-visual` as a diagram), block quotes, thematic breaks,
 // `code`, `**strong**`, `*emphasis*` and `_emphasis_`, `[text](address)`, and `\` escapes. Anything else is text.
 import { safeLink } from "./valueFormat";
 

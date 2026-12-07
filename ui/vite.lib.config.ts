@@ -14,7 +14,7 @@ const external = [
   /^react-dom($|\/)/,
   /^@tanstack\/react-query($|\/)/,
   /^@documentdrivendx\/umf-schema-browser($|\/)/,
-  /^mermaid($|\/)/, // lazy-loaded diagrams (MermaidBlock): a dependency of the package, split by the host's bundler
+  /^@documentdrivendx\/umf-visual($|\/)/, // diagrams (VisualBlock): a dependency of the package; the host serves `lini-runtime/`
   "node:fs",
   "node:module",
   "node:os",

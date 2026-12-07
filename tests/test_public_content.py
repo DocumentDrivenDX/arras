@@ -221,6 +221,32 @@ def test_optional_peer_may_be_absent_but_must_remain_optional_when_declared(
     )
 
 
+def test_release_tarball_is_allowed_only_as_a_declared_url_with_its_locked_integrity(
+    tmp_path: Path,
+) -> None:
+    ui = tmp_path / "ui"
+    ui.mkdir()
+    url = "https://github.com/example/lib/releases/download/v1/lib-1.tgz"
+    policy = {
+        "registry_host": "registry.npmjs.org",
+        "required_runtime": {},
+        "optional_peers": {},
+        "release_tarballs": {url: "sha512-good"},
+    }
+    (ui / "package.json").write_text(json.dumps({"dependencies": {}}), encoding="utf-8")
+
+    def lock(resolved: str, integrity: str) -> None:
+        packages = {"": {}, "node_modules/lib": {"resolved": resolved, "integrity": integrity}}
+        (ui / "package-lock.json").write_text(json.dumps({"packages": packages}), encoding="utf-8")
+
+    lock(url, "sha512-good")
+    assert _npm_dependency_errors(tmp_path, policy) == []
+    lock(url, "sha512-other")
+    assert any("undeclared origin" in e for e in _npm_dependency_errors(tmp_path, policy))
+    lock(url.replace("lib-1", "lib-2"), "sha512-good")
+    assert any("undeclared origin" in e for e in _npm_dependency_errors(tmp_path, policy))
+
+
 def test_pytest_report_gate_rejects_empty_failed_skipped_and_unreadable_runs(
     tmp_path: Path,
 ) -> None:

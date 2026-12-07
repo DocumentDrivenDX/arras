@@ -208,6 +208,10 @@ def _npm_dependency_errors(root: Path, npm: Mapping[str, Any]) -> list[str]:
         resolved = item.get("resolved") if isinstance(item, dict) else None
         if resolved:
             parsed = urlsplit(resolved)
+            # A release tarball outside the registry is allowed only as a declared URL with its locked integrity.
+            pinned = npm.get("release_tarballs", {}).get(resolved)
+            if pinned is not None and item.get("integrity") == pinned:
+                continue
             if not _safe_https(resolved) or parsed.hostname != npm["registry_host"]:
                 errors.append("ui/package-lock.json: package resolution uses undeclared origin")
                 break

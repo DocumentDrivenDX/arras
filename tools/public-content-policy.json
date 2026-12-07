@@ -30,13 +30,17 @@
     },
     "npm": {
       "registry_host": "registry.npmjs.org",
+      "release_tarballs": {
+        "https://github.com/DocumentDrivenDX/umf-visual/releases/download/v0.7.0/documentdrivendx-umf-visual-0.7.0.tgz": "sha512-BNj1R+IzM6LnRwxVEwJ/r3LfqqV6fWK3GXmeYRyM2dex7vvZ8WmATUIZaASR9UsAteUTQRdop2U6w3xnTSbI1g==",
+        "https://github.com/DocumentDrivenDX/umf/releases/download/umf-v0.5.7/umf-sdk.tgz": "sha512-MG+M2Qb3mueHV8jhLwLPZ3ZSM44j3/hMDcORFEt7XlXbG4vL3JSG7Oe7FmAyRDrgzHRdFeJdxsWpDgvQUsvE4w=="
+      },
       "required_runtime": {
         "@documentdrivendx/umf-schema-browser": "2.0.0",
         "@tailwindcss/vite": "^4.3.3",
         "@tanstack/react-query": "^5.104.0",
         "@vitejs/plugin-react": "^6.1.1",
         "graphql": "16.11.0",
-        "mermaid": "12.4.1",
+        "@documentdrivendx/umf-visual": "https://github.com/DocumentDrivenDX/umf-visual/releases/download/v0.7.0/documentdrivendx-umf-visual-0.7.0.tgz",
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
         "tailwindcss": "^4.3.3",

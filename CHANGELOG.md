@@ -2,9 +2,13 @@
 
 ## Unreleased
 
-- Graph Browser: fenced `mermaid` blocks in `markdown` values are drawn as diagrams (Mermaid 12.4.1, strict,
-  lazy-loaded from the host's own files, light and dark, source under a disclosure, code block on failure). The
-  packed `@documentdrivendx/arras-ui` now depends on `mermaid`. See ADR-032.
+- Graph Browser: fenced `umf-visual` blocks in `markdown` values (a UMF document with a `umf.visual`
+  extension, JSON or YAML) are drawn as diagrams with `@documentdrivendx/umf-visual` 0.7.0 and its Lini
+  renderer; the source stays under a disclosure and an invalid block stays code. The static host ships the
+  pinned Lini runtime as `lini-runtime/` and its content security policy now allows `blob:` and
+  `'unsafe-eval'` for scripts (the library's validator and loader need them). The packed
+  `@documentdrivendx/arras-ui` depends on `@documentdrivendx/umf-visual`; a host that mounts the Browser
+  serves `lini-runtime/` beside its page. See ADR-032.
 
 ## 0.8.1 — the static host ships in the package, and markdown list continuation
 
