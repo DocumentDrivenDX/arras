@@ -3,7 +3,7 @@
 // subset of Markdown read into a small tree that `MarkdownText` draws as React elements. Nothing here makes
 // markup out of text: raw HTML is text, an image is its alt text, and a link is kept only if it is an
 // `http`, `https` or `mailto` address with no credentials in it. The subset is: ATX headings, paragraphs,
-// bullet and numbered lists (nested by indentation), pipe tables, fenced code, block quotes, thematic breaks,
+// bullet and numbered lists (nested by indentation), pipe tables, fenced code (its language is kept; the reader draws `umf-visual` as a diagram), block quotes, thematic breaks,
 // `code`, `**strong**`, `*emphasis*` and `_emphasis_`, `[text](address)`, and `\` escapes. Anything else is text.
 import { safeLink } from "./valueFormat";
 
@@ -21,7 +21,7 @@ export type Block =
   | { id: number; t: "h"; level: number; c: Inline[] }
   | { id: number; t: "p"; c: Inline[] }
   | { id: number; t: "ul" | "ol"; items: ListItem[] }
-  | { id: number; t: "code"; v: string }
+  | { id: number; t: "code"; v: string; lang: string }
   | { id: number; t: "quote"; c: Block[] }
   | { id: number; t: "hr" }
   | { id: number; t: "table"; head: Inline[][]; rows: Inline[][][] };
@@ -168,6 +168,8 @@ function inlineRun(s: string): Inline[] {
 
 const HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
 const FENCE = /^```/;
+/** The language of a fence: the first word after the backticks, lower-cased; "" when there is none. */
+const FENCE_LANG = /^```\s*([A-Za-z0-9_+#.-]*)/;
 const RULE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/;
 const BULLET = /^(\s*)[-*+]\s+(.*)$/;
 const ORDERED = /^(\s*)\d{1,9}[.)]\s+(.*)$/;
@@ -203,7 +205,8 @@ function fence(lines: string[], i: number): [Block, number] {
     body.push(lines[j] as string);
     j += 1;
   }
-  return [{ id: nid(), t: "code", v: body.join("\n") }, Math.min(j + 1, lines.length)];
+  const lang = (FENCE_LANG.exec(lines[i] as string)?.[1] ?? "").toLowerCase();
+  return [{ id: nid(), t: "code", v: body.join("\n"), lang }, Math.min(j + 1, lines.length)];
 }
 
 const quote = (lines: string[], i: number): [Block, number] => {

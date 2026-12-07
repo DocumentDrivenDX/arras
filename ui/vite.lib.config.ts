@@ -14,6 +14,7 @@ const external = [
   /^react-dom($|\/)/,
   /^@tanstack\/react-query($|\/)/,
   /^@documentdrivendx\/umf-schema-browser($|\/)/,
+  /^@documentdrivendx\/umf-visual($|\/)/, // diagrams (VisualBlock): a dependency of the package; the host serves `lini-runtime/`
   "node:fs",
   "node:module",
   "node:os",

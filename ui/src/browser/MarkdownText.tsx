@@ -3,6 +3,7 @@
 // which makes nothing of the text that is not one of a closed set of elements; no HTML string is built or set.
 import type { ReactNode } from "react";
 import { type Block, type Inline, parseMarkdown } from "./markdown";
+import { VisualBlock } from "./VisualBlock";
 
 function inline(nodes: Inline[]): ReactNode[] {
   return nodes.map(oneInline);
@@ -55,6 +56,7 @@ function block(b: Block): ReactNode {
     case "ol":
       return <ol key={b.id}>{rows(b)}</ol>;
     case "code":
+      if (b.lang === "umf-visual") return <VisualBlock key={b.id} source={b.v} />;
       return (
         <pre key={b.id} className="gb-md-code">
           <code>{b.v}</code>
