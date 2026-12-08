@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-08
+
 - Graph Browser: fenced `umf-visual` blocks in `markdown` values (a UMF document with a `umf.visual`
   extension, JSON or YAML) are drawn as diagrams with `@documentdrivendx/umf-visual` 0.7.0 and its Lini
   renderer; the source stays under a disclosure and an invalid block stays code. The static host ships the
