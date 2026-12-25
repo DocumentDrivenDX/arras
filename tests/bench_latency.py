@@ -937,7 +937,7 @@ def installed_versions() -> dict[str, str]:
     from importlib import metadata
 
     found: dict[str, str] = {}
-    for name in ("truss-toolkit", "weft-sql", "psycopg", "pgserver-pg18"):
+    for name in ("umf-truss", "umf-weft", "psycopg", "pgserver-pg18"):
         try:
             found[name] = metadata.version(name)
         except metadata.PackageNotFoundError:

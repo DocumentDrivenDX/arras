@@ -29,7 +29,7 @@ from arras.versions import version_in_range
 # Weft ships as `umf-weft` (earlier releases as `weft-sql`). Any release in the range serves Truss's
 # compiled queries; the dialect string below is what Truss compiles to.
 WEFT_DISTRIBUTIONS = ("umf-weft", "weft-sql")
-WEFT_DISTRIBUTION = WEFT_DISTRIBUTIONS[1]  # deprecated alias
+WEFT_DISTRIBUTION = WEFT_DISTRIBUTIONS[0]  # deprecated alias
 WEFT_MIN_VERSION = "0.4.51"
 WEFT_MAX_VERSION = "0.5"  # exclusive
 WEFT_VERSION = WEFT_MIN_VERSION  # deprecated alias: the lowest accepted release

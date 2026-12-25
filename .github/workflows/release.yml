@@ -144,7 +144,7 @@ jobs:
           node scripts/smoke-npm-consumer.mjs ../release/documentdrivendx-arras-ui-*.tgz ../src/arras/public-api.json
 
   integration:
-    name: Real Truss on PostgreSQL 18.6
+    name: Real Truss on PostgreSQL 18
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 30

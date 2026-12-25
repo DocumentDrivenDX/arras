@@ -2,10 +2,8 @@
 
 Open work, in rough order. Nothing here is a commitment.
 
-- **Move to the unified UMF stack.** Depend on `umf-truss` (replacing `truss-toolkit`), `umf-weft` (replacing
-  `weft-sql`) and the unified `umf-core` line once released, with ranges instead of exact pins; regenerate
-  `tests/fixtures/umf-core-reference/current-conformance.json` from the new `umf-core`. Drop
-  `tools/find-links/index.html` when `pgserver-pg18` is on PyPI.
+- **Move to the unified UMF stack.** `umf-truss`, `umf-weft` and `umf-core` now come from PyPI as exact pins;
+  move to ranges (`umf-truss` 0.3.0 itself pins `umf-core==0.10.24`, so the `umf` extra cannot move apart from Truss).
 - **Truss adapter drift.** Run `pytest -m truss` against the newer Truss and fix the adapter; PostgreSQL 18.6
   is the only supported server.
 - **Ashlar adapter.** Experimental and not CI-tested; it needs a host factory and a CI path before it can be
