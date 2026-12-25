@@ -308,7 +308,7 @@ The UI command must include the now-required complete portable themed suite,
 in addition to its prebuilt/compiled checker routes. Provision Node/Python,
 pinned test peers and Chromium explicitly using the already reviewed bounded
 APT/browser setup; no public package tool installs browsers implicitly. Linux
-runs all nonvisual projects and reports the visual exclusion. Receipts record
+runs all its projects. Receipts record
 actual interpreters, dependency/tool/browser/platform versions and exact artifact
 hashes; workspace-linked dependencies in the distribution verifier are labelled
 honestly and do not replace the separate fresh consumer/theme proofs. Native
@@ -757,8 +757,7 @@ applicable color pairs/states at 4.5:1 for normal text and 3:1 for controls/focu
 validate noncolor token CSS values, and run axe plus keyboard/focus assertions.
 A root hook probe or static shared chunk is not proof that internal browser and
 console widgets consume the replacement. Keep reviewed visual baselines per
-theme/platform; macOS baselines run on macOS and Linux CI runs the nonvisual
-projects. Incompatible/tampered/missing assets and traversal/symlink negatives
+theme/platform; macOS baselines run on macOS. Incompatible/tampered/missing assets and traversal/symlink negatives
 must refuse, including mounted paths. Record the actual browser/package cohort.
 
 ### Packed public UI qualification runner — EX-03/EX-07
@@ -853,7 +852,7 @@ opt-in subpaths, keeping existing production runtime/type/style entries unchange
 The factory takes one strict object with required `baseURL: string`,
 `schemaBaseURL: string`, `outputDir: string`, and optional `themeId: string =
 "default"`, `expectedBrand` (existing Brand shape, default `{name: "Arras"}`),
-`expectedSurface: {light: string, dark: string}`, `baselineDir: string` and
+`expectedSurface: {light: string, dark: string}` and
 `hostAppearanceProvider: boolean = false`.
 Unknown keys, wrong types, empty values and unsafe URLs refuse configuration.
 Both URLs are credential/query/fragment-free HTTP(S) root origins with no path
@@ -862,7 +861,7 @@ mutates its own isolated fixture. Reject unsupported prefixes rather than silent
 throwing them away. This profile limitation does not limit mounted production UI
 support. `themeId` is a non-secret label matching
 `[A-Za-z0-9][A-Za-z0-9._-]{0,63}` and never selects imports or a filesystem path.
-Output/baseline directories are explicit host-owned paths. Color expectations
+The output directory is an explicit host-owned path. Color expectations
 are opaque `rgb(r, g, b)` strings with integer channels from 0 through 255; normalize
 spacing before exact computed-color comparison. Use the existing documented
 default surfaces when omitted.
@@ -882,18 +881,11 @@ parameterize the existing exact assertions. Hosts provide expectations matching
 their selected theme.
 
 The returned config points at the **same canonical** specs/helpers/resources used
-by the source suite. It requires all existing nonvisual projects (`chromium`,
+by the source suite. It requires all existing projects (`chromium`,
 `schema-admin`, `browser`) without caller-supplied test filtering, skip lists,
-selector scripts or assertion callbacks. On Darwin it also runs the existing
-visual project with an explicit per-theme `baselineDir`; absent/missing/different
-baselines fail. The factory does not require `baselineDir` to build the config:
-only the visual project compares screenshots, so only it needs the directory, and
-it fails at its start, naming it, when none was given. A run of the nonvisual
-projects alone needs none. Other platforms omit only the visual project and report that fact.
-No automatic baseline rewrite is enabled. Generating/updating snapshots is an
-explicit developer Playwright action in a selected directory and is never an
-automatic CI recovery. Retain each test's viewport, contrast, incomplete-review,
-iframe, source-asset, keyboard, refusal, request-recording and visual assertions.
+selector scripts or assertion callbacks. The suite compares no screenshots. Retain
+each test's viewport, contrast, incomplete-review, iframe, source-asset, keyboard,
+refusal and request-recording assertions.
 
 `AcceptanceHost()` is for the standard synthetic upstream acceptance fixture,
 not application hosting. It reads the existing runtime Brand metadata and reuses
@@ -944,8 +936,7 @@ The public manifest must not turn all development components/helpers into export
 
 Acceptance executes the packed testkit outside the checkout against a host build
 from the wheel-carried npm package plus packed neutral theme. Use independently
-started standard/schema fixtures, real Chromium, all canonical nonvisual tests
-and, on Darwin, reviewed per-theme existing visual baselines. Record actual test
+started standard/schema fixtures, real Chromium and all canonical tests. Record actual test
 counts per project, zero unexpected skips, exact wheel/npm/theme/testkit/resource
 hashes and Node/Playwright/axe/browser/platform versions. Compare packed inventory
 and discovered tests to canonical source expectations; an empty or selected subset

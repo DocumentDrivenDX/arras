@@ -294,7 +294,7 @@ The 24 names of CONTRACT-010 drawn on a 24 px grid with a 1.8 px stroke, round c
 
 ## Review
 
-The design is reviewed against the real component by screenshots, not by reading code, at these points; each is a Playwright test in the whole-stack suite that stores its screenshots as test artifacts and fails on a pixel diff against a reviewed baseline above a 0.5% threshold:
+The design is reviewed against the real component by screenshots, not by reading code, at these points; no test compares pixels:
 
 1. Each screen above, in light and dark, at 1280 × 900 and 390 × 844 (Entry with results, Entry empty, Node page, Node page with a hub, Not available, no results, backend down).
 2. The picture with 0, 1, 7, 40 and 120 neighbours, and with 3, 5 and 6 groups.
@@ -303,7 +303,7 @@ The design is reviewed against the real component by screenshots, not by reading
 5. `axe-core` clean on each screen in both schemes.
 6. A human review of the screenshots against the mockup at the end of each slice (Review checklist in SD-011), with differences either fixed or recorded here.
 
-Baselines are macOS only (`-darwin`; ui/README.md, Visual baselines). Differences from the mockup that are deliberate:
+Differences from the mockup that are deliberate:
 
 - A hub's picture is a block of pills with one bundled edge to the centre, not the mockup's fan of curves, and the centre sits at the foot of a single block (two blocks put it between them): the mockup has no group of more than 8.
 - The mockup's results column is 880 px (the Entry's maximum); at 1280 px the right of the page is empty.

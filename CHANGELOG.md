@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Breaking (testkit):** the acceptance testkit no longer has a `visual` project or compares screenshots.
+  `createAcceptanceConfig` no longer accepts `baselineDir` (passing it is refused as an unsupported field),
+  and its config no longer sets `snapshotPathTemplate`, `updateSnapshots`, `expect.toHaveScreenshot` or
+  `metadata.arrasAcceptance.visualComparison`. The canonical suite is 16 specs in the `chromium`,
+  `schema-admin` and `browser` projects, the same on every platform. Remove `baselineDir` from your
+  Playwright config.
+
 ## 0.9.0 - 2026-12-08
 
 - Graph Browser: fenced `umf-visual` blocks in `markdown` values (a UMF document with a `umf.visual`

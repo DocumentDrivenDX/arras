@@ -15,7 +15,6 @@ export interface AcceptanceConfigOptions {
   themeId?: string;
   expectedBrand?: Brand;
   expectedSurface?: { light: string; dark: string };
-  baselineDir?: string;
   /**
    * The host installs its own appearance provider (it sets `data-appearance` or an inline `color-scheme`
    * above the Arras root, or wraps a design-system provider that does). The `host-isolation` spec then checks
@@ -32,7 +31,6 @@ export interface AcceptanceRuntimeOptions {
   themeId: string;
   expectedBrand: Brand;
   expectedSurface: { light: string; dark: string };
-  baselineDir?: string;
   hostAppearanceProvider?: true;
 }
 
@@ -44,7 +42,6 @@ const OPTION_KEYS = new Set([
   "themeId",
   "expectedBrand",
   "expectedSurface",
-  "baselineDir",
   "hostAppearanceProvider",
 ]);
 
@@ -136,8 +133,6 @@ export function normalizeAcceptanceOptions(input: unknown): AcceptanceRuntimeOpt
   const themeId = options.themeId ?? "default";
   if (typeof themeId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(themeId))
     throw new TypeError("themeId must be a bounded non-secret label");
-  const baselineDir =
-    options.baselineDir === undefined ? undefined : directory(options.baselineDir, "baselineDir");
   const provider = options.hostAppearanceProvider;
   if (provider !== undefined && typeof provider !== "boolean")
     throw new TypeError("hostAppearanceProvider must be a boolean");
@@ -149,7 +144,6 @@ export function normalizeAcceptanceOptions(input: unknown): AcceptanceRuntimeOpt
     expectedBrand:
       options.expectedBrand === undefined ? { ...DEFAULT_BRAND } : brand(options.expectedBrand),
     expectedSurface: surfaces(options.expectedSurface),
-    ...(baselineDir ? { baselineDir } : {}),
     ...(provider ? { hostAppearanceProvider: true as const } : {}),
   };
 }
@@ -177,12 +171,11 @@ function canonicalTestFiles(profileIdentity: string) {
 export function createAcceptanceConfig(options: AcceptanceConfigOptions): PlaywrightTestConfig {
   const normalized = normalizeAcceptanceOptions(options);
   process.env.ARRAS_ACCEPTANCE_RUNTIME = JSON.stringify(normalized);
-  const darwin = process.platform === "darwin";
   const acceptanceFiles = canonicalTestFiles(JSON.stringify(normalized));
   const projects: NonNullable<PlaywrightTestConfig["projects"]> = [
     {
       name: "chromium",
-      testIgnore: /(schema-admin|browser|browse-history|routes|visual)\.spec/,
+      testIgnore: /(schema-admin|browser|browse-history|routes)\.spec/,
       use: { browserName: "chromium", baseURL: normalized.baseURL },
     },
     {
@@ -196,18 +189,6 @@ export function createAcceptanceConfig(options: AcceptanceConfigOptions): Playwr
       use: { browserName: "chromium", baseURL: normalized.baseURL },
     },
   ];
-  if (darwin) {
-    projects.push({
-      name: "visual",
-      testMatch: /visual\.spec\.ts$/,
-      use: {
-        browserName: "chromium",
-        baseURL: normalized.baseURL,
-        timezoneId: "UTC",
-        locale: "en-GB",
-      },
-    });
-  }
   const config: PlaywrightTestConfig = {
     timeout: 30_000,
     fullyParallel: false,
@@ -218,24 +199,10 @@ export function createAcceptanceConfig(options: AcceptanceConfigOptions): Playwr
     ...("globalTeardown" in acceptanceFiles
       ? { globalTeardown: acceptanceFiles.globalTeardown }
       : {}),
-    updateSnapshots: "none",
     use: { trace: "retain-on-failure" },
-    snapshotPathTemplate: normalized.baselineDir
-      ? `${normalized.baselineDir}/{arg}-{projectName}-{platform}{ext}`
-      : `${normalized.outputDir}/screenshots/{arg}-{projectName}-{platform}{ext}`,
-    expect: {
-      toHaveScreenshot: { maxDiffPixelRatio: 0.005, animations: "disabled", caret: "hide" },
-    },
     projects,
     metadata: {
-      arrasAcceptance: {
-        themeId: normalized.themeId,
-        visualComparison: !darwin
-          ? "skipped-non-Darwin"
-          : normalized.baselineDir
-            ? "enabled-with-reviewed-baselines"
-            : "enabled-requires-baselineDir",
-      },
+      arrasAcceptance: { themeId: normalized.themeId },
     },
   };
   return config;

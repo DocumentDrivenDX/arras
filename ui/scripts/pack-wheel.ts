@@ -120,8 +120,6 @@ const listing = JSON.parse(
     [
       join(UI, "node_modules", "@playwright", "test", "cli.js"),
       "test",
-      "--config",
-      "scripts/playwright-inventory.config.ts",
       "--list",
       "--reporter=json",
     ],
@@ -145,12 +143,7 @@ for (const [project, expected] of Object.entries(CANONICAL_TEST_COUNTS)) {
   if (expected !== actual)
     throw new Error(`Playwright canonical ${project} discovery count differs`);
 }
-if (
-  !discoveredCounts.chromium ||
-  !discoveredCounts["schema-admin"] ||
-  !discoveredCounts.browser ||
-  !discoveredCounts.visual
-)
+if (!discoveredCounts.chromium || !discoveredCounts["schema-admin"] || !discoveredCounts.browser)
   throw new Error("Playwright canonical project discovery is incomplete");
 const expectedCounts = { ...CANONICAL_TEST_COUNTS };
 writeFileSync(

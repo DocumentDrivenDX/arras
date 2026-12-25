@@ -10,6 +10,4 @@ Open work, in rough order. Nothing here is a commitment.
   is the only supported server.
 - **Ashlar adapter.** Experimental and not CI-tested; it needs a host factory and a CI path before it can be
   called supported. The feed from Truss to Ashlar is not built.
-- **Visual regression tests.** Screenshot baselines are not committed. If wanted, generate Linux baselines in
-  CI as artifacts, and remove the `visual` project from the public testkit otherwise.
 - **Trim the design documents.** The PRD, user stories, spikes and test plan predate the current scope.

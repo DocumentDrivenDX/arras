@@ -9,7 +9,6 @@ import {
   assertNoAliasedResources,
   verifyAcceptanceInventory,
 } from "../../scripts/acceptance-inventory.ts";
-import { includeVisualInventoryProject } from "../../scripts/playwright-inventory.config.ts";
 import { CANONICAL_SPECS, CANONICAL_TEST_COUNTS } from "../testkit/inventory";
 import { verifyPackedAcceptanceResources } from "../testkit/resources";
 
@@ -42,21 +41,6 @@ function fixture() {
 }
 
 describe("packed canonical acceptance inventory", () => {
-  it("adds the visual discovery project to a Linux-built package without running it", () => {
-    const linuxProjects = includeVisualInventoryProject([
-      { name: "chromium", testMatch: /a11y\.spec\.ts$/ },
-      { name: "schema-admin", testMatch: /schema-admin\.spec\.ts$/ },
-      { name: "browser", testMatch: /browser\.spec\.ts$/ },
-    ]);
-    expect(linuxProjects.map((project) => project.name)).toEqual([
-      "chromium",
-      "schema-admin",
-      "browser",
-      "visual",
-    ]);
-    expect(CANONICAL_TEST_COUNTS.visual).toBe(67);
-  });
-
   it("accepts one complete canonical fixture", () => {
     const { manifest } = fixture();
     expect(verifyAcceptanceInventory(root, manifest)).toEqual([]);

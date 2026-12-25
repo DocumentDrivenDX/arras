@@ -194,7 +194,7 @@ Tiers, each mapped to the stories (traceability below):
 2. **UI unit tests (Vitest)**: `format`, `layoutGroups` golden vectors, `location`, `useNode` planner (chunks, cost refusal as retry, "Not available" as null), components with the fetch double.
 3. **UI integration tests** against the real dev host (existing tier).
 4. **Whole-stack Playwright e2e** (`ui/e2e/browser.spec.ts`, a project beside the existing ones) against the dev host: the primary reader workflow (type or choose a type, open a node, follow a link, use the picture), the mode switch as alice and carol, the server refusal as carol, the not-available cases as dave, the request recorder (no key or text in a path, query or `Referer`; no write), keyboard-only paths, and `axe` on every screen in light and dark.
-5. **Visual review by screenshot**: a Playwright test renders each screen of DESIGN-GB at 1280 × 900 and 390 × 844 in light and dark from the running app, stores the PNGs as artifacts, and compares them with reviewed baselines (0.5% pixel threshold); each slice ends with a human review of the screenshots against the mockup, differences either fixed or recorded in DESIGN-GB.
+5. **Visual review by screenshot**: each slice ends with a human review of the screens of DESIGN-GB, at 1280 × 900 and 390 × 844 in light and dark from the running app, against the mockup; differences are either fixed or recorded in DESIGN-GB. No test compares pixels.
 
 **Fixtures.** The dev host's demo catalog (12 use cases, 10 solutions, coverage and findings through declared actions) is the default dataset. The tests create what the demo lacks through the operate surface as alice: a hub (a use case addressed by 25, and by 120, solutions, in batches of at most 100), long text, and a Solution with a launch URL. The dev host's control endpoint has `grant` and `revoke` for a person on a module and a `search` override per type and an `outage` already exists, so the cross-module and unavailable cases can be staged; a second module is registered through the existing `register` control.
 
@@ -204,7 +204,7 @@ Tiers, each mapped to the stories (traceability below):
 |---------------|-----------|----------------|---------------|
 | FR-55, BRW-05 to 08, 18 | `view`, `gqlschema`, `NodePage`, `format` | Resolved view; formats | Python: defaults vectors; UI: format and component tests; e2e; US-067 |
 | FR-56, BRW-09 to 11 | `Relations`, `useNode` | Keys then chunked labels | UI: planner; e2e with the hub fixture; US-068 |
-| FR-57, BRW-12 to 14 | `Picture`, `layoutGroups` | Grouped layout, cap, list equivalent | UI: golden vectors; e2e: axe, keyboard; screenshots; US-069 |
+| FR-57, BRW-12 to 14 | `Picture`, `layoutGroups` | Grouped layout, cap, list equivalent | UI: golden vectors; e2e: axe, keyboard; screenshot review; US-069 |
 | FR-54, BRW-04, 20 | `Entry` | Type list through the list read | e2e; US-066 (AC1, AC2) |
 | FR-59, BRW-20 to 23 | `location`, client | Fragment router; a client whose writes are declared actions invoked as the viewer | e2e recorder; US-071 |
 | FR-60, BRW-24 to 26 | `operate`, `ArrasApp` | Hook, `/viewer`, refusal, switch | Python: operate tests; e2e as alice and carol; US-072 |

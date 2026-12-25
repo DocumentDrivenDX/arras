@@ -292,19 +292,19 @@ ADR-029 governs both modes. The kit renders no `Scope` and logs nothing. The new
 
 ## Traceability and tests
 
-Each requirement is covered at four tiers; a feature is not done until all four exist.
+Each requirement is covered at four tiers; a feature is not done until all three exist.
 
-| Requirement | Unit | Integration (real dev host) | End to end | Visual (macOS baselines) |
-|-------------|------|-----------------------------|------------|--------------------------|
-| FR-67 New | `createPlan` vectors on the catalog (`AddSolution`, `AssertCoverage`, `AddUseCase`, a generated key, several creates, none), form, picker, navigation to the created entity | create as alice, refusal on a duplicate key, as carol no control | recorder allows `validate` and `invoke`; axe both themes | New form, 1280 and 390, light and dark |
-| FR-68 Retire | `retirePlan` vectors (`RetireSolution`, `RetireCoverage`, `RetireFinding`; none for others), confirmation text, replace navigation | retire as alice, the page after is not available | as above | confirmation |
-| FR-69 History | `changes` state (data, 403, 501), unreadable touched entity | as alice, as a role without the journal grant (polite 403), an authority with no journal (501) | recorder allows `changes` | panel |
-| FR-70 Actions | the claimed-action rule (an action claimed by `editPlan` is not offered), record and list inputs, text summary, receipt links | invoke a multi-effect action as alice | as above | menu and dialog |
-| FR-71 links | primitive in hash and host-owned modes, no link without Operate | operator and non-operator | Explore to Operate receipt and Back | none |
-| FR-72 shared | one search key family, title cost, vocabulary test, shortcut table, state kept across a switch | search and titles agree across modes | `/` and `?` in both modes | none |
-| FR-73 brand | `useBrand` default and override, a test that fails a hard-coded product name in a user-visible string, document and page titles take the brand | `create_app(brand=...)` renders the title and the meta tag (Python test), the served page shows the brand | the title and wordmark under a custom brand, axe both themes | top bar with a wordmark, 1280 and 390 |
-| FR-74 bookmarkable | the route audit table: every screen and state round-trips `parse` and `format`, sets the title, and the not-found page | a fresh load of each address restores its state as alice and as carol | refresh and Back and Forward on each page type; a pasted link as another person; an address naming nothing | not-found page |
-| Boundary | `kit/` imports nothing from `areas/ browser/ console/ shell/ route lib/graph lib/impact`; `browser/` and `areas/` may import `kit/`, through its index only; nothing in `lib/` imports `kit/`; the browser's write guards scan `browser/` and `kit/` | | | |
+| Requirement | Unit | Integration (real dev host) | End to end |
+|-------------|------|-----------------------------|------------|
+| FR-67 New | `createPlan` vectors on the catalog (`AddSolution`, `AssertCoverage`, `AddUseCase`, a generated key, several creates, none), form, picker, navigation to the created entity | create as alice, refusal on a duplicate key, as carol no control | recorder allows `validate` and `invoke`; axe both themes |
+| FR-68 Retire | `retirePlan` vectors (`RetireSolution`, `RetireCoverage`, `RetireFinding`; none for others), confirmation text, replace navigation | retire as alice, the page after is not available | as above |
+| FR-69 History | `changes` state (data, 403, 501), unreadable touched entity | as alice, as a role without the journal grant (polite 403), an authority with no journal (501) | recorder allows `changes` |
+| FR-70 Actions | the claimed-action rule (an action claimed by `editPlan` is not offered), record and list inputs, text summary, receipt links | invoke a multi-effect action as alice | as above |
+| FR-71 links | primitive in hash and host-owned modes, no link without Operate | operator and non-operator | Explore to Operate receipt and Back |
+| FR-72 shared | one search key family, title cost, vocabulary test, shortcut table, state kept across a switch | search and titles agree across modes | `/` and `?` in both modes |
+| FR-73 brand | `useBrand` default and override, a test that fails a hard-coded product name in a user-visible string, document and page titles take the brand | `create_app(brand=...)` renders the title and the meta tag (Python test), the served page shows the brand | the title and wordmark under a custom brand, axe both themes |
+| FR-74 bookmarkable | the route audit table: every screen and state round-trips `parse` and `format`, sets the title, and the not-found page | a fresh load of each address restores its state as alice and as carol | refresh and Back and Forward on each page type; a pasted link as another person; an address naming nothing |
+| Boundary | `kit/` imports nothing from `areas/ browser/ console/ shell/ route lib/graph lib/impact`; `browser/` and `areas/` may import `kit/`, through its index only; nothing in `lib/` imports `kit/`; the browser's write guards scan `browser/` and `kit/` | | |
 
 Acceptance for every new control includes "as carol: absent".
 

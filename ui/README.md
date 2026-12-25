@@ -131,7 +131,7 @@ statement; the serving backend refuses one that writes, and the grid has no edit
 | `npm run test:integration` | The integration tier: the real components and client against the real dev host (needs `uv` and a prior `npm run build`) |
 | `npm run test:all` | Both tiers in one run |
 | `npm run coverage` | Both tiers with merged V8 coverage (`coverage/`) |
-| `npm run e2e` | Playwright whole-stack tests, four projects in order (one worker, no `dependencies` chain, so a failing project does not skip the next) on dev hosts (port 8123, and 8124 for `schema-admin.spec.ts`, which registers a revision of `catalog`; both serve `ui/dist`): `chromium` (every spec except those of the other projects: the console, the shell, the cross-mode links and Explore's New, Retire and Actions), `schema-admin`, `browser` (the Graph Browser's `browser.spec.ts`, `browse-history.spec.ts` and `routes.spec.ts`) and `visual` (screenshots). Run `npm run build` and `npx playwright install chromium` first |
+| `npm run e2e` | Playwright whole-stack tests, three projects in order (one worker, no `dependencies` chain, so a failing project does not skip the next) on dev hosts (port 8123, and 8124 for `schema-admin.spec.ts`, which registers a revision of `catalog`; both serve `ui/dist`): `chromium` (every spec except those of the other projects: the console, the shell, the cross-mode links and Explore's New, Retire and Actions), `schema-admin` and `browser` (the Graph Browser's `browser.spec.ts`, `browse-history.spec.ts` and `routes.spec.ts`). Run `npm run build` and `npx playwright install chromium` first |
 
 ### Packed public API catalog
 
@@ -158,8 +158,6 @@ const options: AcceptanceConfigOptions = {
   themeId: "neutral-theme",
   expectedBrand: { name: "Neutral Host", title: "Neutral Host Console", logo: "theme" },
   expectedSurface: { light: "rgb(248, 250, 252)", dark: "rgb(2, 6, 23)" },
-  // Needed on Darwin only by the visual project; points to reviewed, theme-specific snapshots.
-  baselineDir: "./tests/arras-baselines/neutral-theme",
 };
 
 export default createAcceptanceConfig(options);
@@ -206,14 +204,7 @@ Run it with the ordinary Playwright CLI from the consumer project, for example
 inventory and every file digest, then materializes that verified suite in a temporary directory under
 the consumer project so Node resolves its installed peers and module type normally. A global teardown
 removes the materialized copy. It never falls back to an Arras checkout. The canonical suite contains
-17 specs and requires all three nonvisual projects (`chromium`, `schema-admin`, `browser`); the `visual`
-project runs on Darwin only and compares theme-specific snapshots, so `baselineDir` is needed by that project
-alone: the factory builds the config on Darwin without it, and a run that selects only the nonvisual projects
-(`--project=chromium --project=schema-admin --project=browser`) compares no screenshot and needs none. A run
-that includes the `visual` project without a `baselineDir` fails at its start with a message that names it.
-Linux reports visual comparison as skipped while still running every nonvisual project.
-Snapshot updates are disabled by the factory. Create or change baselines only through an explicit,
-reviewed update workflow; do not reuse the default-theme snapshots for a different theme.
+16 specs and requires all three projects (`chromium`, `schema-admin`, `browser`). It compares no screenshots.
 
 The `host-isolation` spec uses the explicit `hostAppearanceProvider` profile to select tests whose premise is
 an unthemed fixture. With the default `false`, controlled palette tests exercise root and ancestor providers,
@@ -251,13 +242,6 @@ check with its own fixture contract: a first `.arras-root` with six widgets mark
 no gradient, image or opacity behind the focus rings. The runner names the first requirement a fixture misses; the
 contract is the section "Host-build fixture contract" of that file, and `WidgetControls` from
 `@documentdrivendx/arras-ui/testkit/host` renders the region from the design system in context.
-
-### Visual comparison
-
-`e2e/visual.spec.ts` screenshots every screen and compares it with a baseline directory passed as
-`baselineDir` to `createAcceptanceConfig`. No baselines are committed: screenshots are platform specific, and
-the `visual` project runs only on macOS, so CI (Linux) leaves it out. To use it, generate baselines locally
-with `playwright test --project=visual --update-snapshots` and keep them outside the repository.
 
 Wire types are written by hand in `src/api/types.ts` from `openapi.json` and `src/arras/operate/`; there is
 no generation step. The drift guard (below) is what keeps them, and the fake, honest.
@@ -810,8 +794,7 @@ console's areas (Biome `overrides` and `src/test/boundaries.test.ts`). Import `a
   `src/test/layout.vectors.json` (`UPDATE_VECTORS=1 npm test -- layout` rewrites them for review); the
   integration tier compares the double's answers with the real host (drift guard); `e2e/browser.spec.ts` is the
   whole-stack suite (workflow, modes, refusals, request recorder, keyboard, axe in both schemes, hubs of 25 and
-  120 made through the operate surface); `e2e/visual.spec.ts` registers the example catalog as `atlas` and
-  screenshots every screen (see "Visual baselines").
+  120 made through the operate surface).
 - **Sandbox people for tests.** The operate surface refuses carol and dave, so tests that need an operator with
   less access revoke part of bob's access through `POST /api/dev/control` (`grant`/`revoke`) and grant it back.
 
