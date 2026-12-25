@@ -1560,13 +1560,14 @@ wheels = [
 [[package]]
 name = "umf-core"
 version = "0.10.5"
-source = { registry = "tools/find-links/index.html" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/59/b5/55c41fe27b05af50a5d08e1cd5e6a24c89acd991b978f7c8091fd7dd7160/umf_core-0.10.5.tar.gz", hash = "sha256:f56bcced69e701d76e28958b36767fe9c7471ed78e3c6ab8106bac818100ed2c", size = 3312125, upload-time = "2026-11-01T04:04:04.982Z" }
 wheels = [
-    { url = "https://github.com/DocumentDrivenDX/umf/releases/download/python-v0.10.5/umf_core-0.10.5-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:cf33b833ff4eaa080f459cf3c93baa7e3b4e436dab5cd7853dd748e3c220dd16" },
-    { url = "https://github.com/DocumentDrivenDX/umf/releases/download/python-v0.10.5/umf_core-0.10.5-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:9213ff4b87649f551abcfdff40cdb6b0d75d619260988fa8ea4fe26cac7f6788" },
+    { url = "https://files.pythonhosted.org/packages/1f/72/d1fa85747d71f156133ec8f9ee4ea88681d963943c09019d50b12461fd02/umf_core-0.10.5-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:9213ff4b87649f551abcfdff40cdb6b0d75d619260988fa8ea4fe26cac7f6788", size = 3492921, upload-time = "2026-11-01T04:04:01.129Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/92/7624a58d354ec7ceb29e09a05ad3f0250a179ca8a2a742b964441107f553/umf_core-0.10.5-cp311-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:cf33b833ff4eaa080f459cf3c93baa7e3b4e436dab5cd7853dd748e3c220dd16", size = 3699468, upload-time = "2026-11-01T04:04:02.919Z" },
 ]
 
 [[package]]
