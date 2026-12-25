@@ -86,7 +86,7 @@ cd ui && npm ci && npm test                         # the UI unit tests
 ```
 
 - `pytest -m truss` runs the real-Truss suite on PostgreSQL 18.6; it needs `uv sync --group truss-test`
-  (`pgserver-pg18`, resolved from `tools/find-links/index.html` because it is not on PyPI yet).
+  (`pgserver-pg18`, from `umf-truss[local]`).
 - The Weft parser checks (`tests/test_weft_parser.py` and others) skip when Weft is not installed; CI installs
   it through the `truss` extra and sets `ARRAS_REQUIRE_WEFT=1`.
 - CI (`.github/workflows/ci.yml`) is Linux only. Pull requests run the Python and UI tests; a nightly job adds

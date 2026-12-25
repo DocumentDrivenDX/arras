@@ -35,7 +35,7 @@ def test_the_extra_names_the_toolkit_the_adapter_checks() -> None:
     assert isinstance(project, dict)
     extra: list[str] = project["optional-dependencies"]["truss"]  # pyright: ignore[reportUnknownVariableType]
     assert [item.split("[")[0].split("=")[0] for item in extra] == [TOOLKIT_DISTRIBUTION]
-    assert "truss-toolkit" not in " ".join(project["dependencies"])  # pyright: ignore[reportUnknownArgumentType]
+    assert "umf-truss" not in " ".join(project["dependencies"])  # pyright: ignore[reportUnknownArgumentType]
 
 
 def test_the_truss_marker_is_registered_and_a_default_run_leaves_it_out(
@@ -157,10 +157,10 @@ def test_a_missing_or_other_toolkit_names_the_extra(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(metadata, "version", absent)
     with pytest.raises(ImportError, match=r"arras\[truss\]"):
         require_toolkit()
-    for outside in ("0.0.2", "0.1.0"):
+    for outside in ("0.2.9", "0.4.0"):
         monkeypatch.setattr(metadata, "version", lambda name, v=outside: v)
-        with pytest.raises(ImportError, match=f"{outside} is installed but >=0.0.50,<0.1"):
+        with pytest.raises(ImportError, match=f"{outside} is installed but >=0.3.0,<0.4"):
             require_toolkit()
-    for inside in (TOOLKIT_VERSION, "0.0.56"):
+    for inside in (TOOLKIT_VERSION, "0.3.7"):
         monkeypatch.setattr(metadata, "version", lambda name, v=inside: v)
         assert require_toolkit() == inside

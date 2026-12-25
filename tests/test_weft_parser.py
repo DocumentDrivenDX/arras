@@ -56,8 +56,7 @@ def _weft() -> Callable[[str], str] | None:
 
 
 INSTALL = (
-    "install the `weft-sql` 0.4.51 wheel from Weft's GitHub release into this environment "
-    "(README, Development; the Weft delegation build plan)"
+    "install `umf-weft` 0.4.63 into this environment (`uv sync --extra truss`; README, Development)"
 )
 
 

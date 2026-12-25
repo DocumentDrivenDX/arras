@@ -288,7 +288,7 @@ def test_official_current_conformance_vectors_and_empty_registry_admission() -> 
     Diagnostic, Extension, Registry, read_json_value, validate_document = _engine()
     fixture_bytes = _FIXTURE.read_bytes()
     assert hashlib.sha256(fixture_bytes).hexdigest() == (
-        "bb008a98b8448050748e65f867e7863475ccad9501a5b9229ae9e6d336691544"
+        "0d6ef1ee2329009b192602b15442b1ae5e4df30784ae0fd20e71c589641768fb"
     )
     corpus = json.loads(_FIXTURE.read_text(encoding="utf-8"))
     assert corpus["profile"] == "umf.current-conformance/1"

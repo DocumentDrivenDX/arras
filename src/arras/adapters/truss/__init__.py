@@ -65,9 +65,9 @@ from arras.versions import version_in_range
 
 # The toolkit the optional extra `truss` in pyproject.toml names, and the releases the adapter
 # accepts: a compatible range, not one exact version.
-TOOLKIT_DISTRIBUTION = "truss-toolkit"
-TOOLKIT_MIN_VERSION = "0.0.50"
-TOOLKIT_MAX_VERSION = "0.1"  # exclusive
+TOOLKIT_DISTRIBUTION = "umf-truss"
+TOOLKIT_MIN_VERSION = "0.3.0"
+TOOLKIT_MAX_VERSION = "0.4"  # exclusive
 TOOLKIT_VERSION = TOOLKIT_MIN_VERSION  # deprecated alias: the lowest accepted release
 EXTRA = "truss"
 

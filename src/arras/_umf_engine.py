@@ -92,8 +92,10 @@ _ACTION_RUNTIME_CALLS = (
 )
 # Candidate-2 meter probes observed a 72,551,564-unit peak; this per-closure
 # ceiling leaves bounded headroom and must be remeasured for a new SDK packet.
-_ACTION_RUNTIME_MAX_WORK = 100_000_000
-_ACTION_RUNTIME_DEADLINE_MS = 5_000
+# Creating an engine meters its capability probe (about 1.1 billion units and 6 s on `umf-core` 0.10.24)
+# against these bounds before any action runs, so they leave room for the probe and then the action.
+_ACTION_RUNTIME_MAX_WORK = 5_000_000_000
+_ACTION_RUNTIME_DEADLINE_MS = 60_000
 _SAFE_ACTION_ERROR_PATH = re.compile(r"(?:/[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}){1,16}\Z")
 _ACTION_ERROR_PATH_SEGMENTS = frozenset(
     {
