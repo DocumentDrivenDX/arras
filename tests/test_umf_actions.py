@@ -600,6 +600,27 @@ def candidate_runtime_available() -> None:
         pytest.skip("candidate UMF action runtime is not installed in this environment")
 
 
+# `umf-core` 0.10.24 meters this many units for the capability probe, and every native call pays about
+# the same (the engine re-processes its resources per call). A move of more than 2x either way means the
+# bounds in `_umf_engine` need a fresh look, not another bump.
+_MEASURED_PROBE_UNITS = 1_127_715_245
+
+
+@pytest.mark.slow
+def test_the_probe_cost_has_not_moved(candidate_runtime_available: None) -> None:
+    from umf import action_runtime
+
+    units = 0
+
+    def meter(amount: int) -> None:
+        nonlocal units
+        units += amount
+
+    action_runtime.create_action_engine(meter=meter)
+
+    assert _MEASURED_PROBE_UNITS / 2 < units < _MEASURED_PROBE_UNITS * 2
+
+
 def test_candidate_factory_work_limit_is_typed_not_absence(
     candidate_runtime_available: None, monkeypatch: MonkeyPatch
 ) -> None:
@@ -655,6 +676,7 @@ def test_candidate_bridge_prepares_frozen_source_inventory(
     ]
 
 
+@pytest.mark.slow
 def test_candidate_bridge_admits_apply_validate_and_import_vectors(
     candidate_bridge_data: tuple[PreparedSetModule, dict[str, object]],
 ) -> None:

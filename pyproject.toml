@@ -74,7 +74,7 @@ dev = [
     "fastapi>=0.115",
     "httpx>=0.27",
 ]
-# The local PostgreSQL 18.6 the Truss test harness runs on (pgserver-pg18, from `umf-truss[local]`).
+# The local PostgreSQL 18 (18.7.0) the Truss test harness runs on (pgserver-pg18, from `umf-truss[local]`).
 # Never part of `dev`: only the `truss` job and a developer running `pytest -m truss` need it.
 # It has wheels for Linux x86_64 and aarch64 and macOS 14+ arm64 on Python 3.11 to 3.13, no sdist.
 truss-test = [

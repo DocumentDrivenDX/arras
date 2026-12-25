@@ -241,6 +241,7 @@ def _exercise_public_world(
     }
 
 
+@pytest.mark.slow
 def test_official_generated_client_runs_the_public_inmemory_path(
     tmp_path: Path,
 ) -> None:

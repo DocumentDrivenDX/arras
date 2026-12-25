@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 from importlib import import_module
@@ -90,12 +91,16 @@ _ACTION_RUNTIME_CALLS = (
     "admit_generated_action_invocation",
     "admit_generated_record_values",
 )
-# Candidate-2 meter probes observed a 72,551,564-unit peak; this per-closure
-# ceiling leaves bounded headroom and must be remeasured for a new SDK packet.
-# Creating an engine meters its capability probe (about 1.1 billion units and 6 s on `umf-core` 0.10.24)
-# against these bounds before any action runs, so they leave room for the probe and then the action.
-_ACTION_RUNTIME_MAX_WORK = 5_000_000_000
-_ACTION_RUNTIME_DEADLINE_MS = 60_000
+# TEMPORARY bounds, tied to an upstream regression in `umf-core` 0.10.24: the native engine re-processes
+# its whole resource set on every call, so each call (the capability probe included) meters about
+# 1.13 billion units and takes about 4.5 s, against 85 million units and 0.66 s on 0.10.5, while the
+# resources grew 2%. The work bound applies to each call separately (the meter is fresh per call): the
+# measured peak is 1,127,715,245 units and this leaves about 1.4x headroom. The deadline is measured from
+# the start of each use of the engine (see `_engine_for`) and allows the probe plus one operation. Restore
+# the old peak-based bounds (72,551,564 units peak in candidate 2) when UMF fixes the per-call cost; a
+# guard test (`test_the_probe_cost_has_not_moved`) fails when the probe's cost moves by more than 2x.
+_ACTION_RUNTIME_MAX_WORK = 1_600_000_000
+_ACTION_RUNTIME_DEADLINE_MS = 30_000
 _SAFE_ACTION_ERROR_PATH = re.compile(r"(?:/[A-Za-z0-9_-][A-Za-z0-9_.:-]{0,127}){1,16}\Z")
 _ACTION_ERROR_PATH_SEGMENTS = frozenset(
     {
@@ -120,16 +125,41 @@ _ACTION_ERROR_PATH_SEGMENTS = frozenset(
 )
 
 
-def _new_action_engine(runtime: Any) -> Any:
-    def now() -> int:
-        return monotonic_ns() // 1_000_000
+_ENGINES: dict[tuple[Any, int, int], Any] = {}
+_ENGINES_LOCK = threading.Lock()
+_USE = threading.local()
 
+
+def _now_in_use() -> int:
+    """Milliseconds since the current thread began using an engine."""
+    return monotonic_ns() // 1_000_000 - _USE.started
+
+
+def _new_action_engine(runtime: Any) -> Any:
     return runtime.create_action_engine(
         profile="cooperative",
         max_work=_ACTION_RUNTIME_MAX_WORK,
-        now=now,
-        deadline_ms=now() + _ACTION_RUNTIME_DEADLINE_MS,
+        now=_now_in_use,
+        deadline_ms=_ACTION_RUNTIME_DEADLINE_MS,
     )
+
+
+def _engine_for(runtime: Any) -> Any:
+    """The process's engine for the current bounds, created on first use.
+
+    The engine's `now` reads a per-thread start time that each use resets, so the deadline bounds one
+    use, not the engine's age; the work bound is already fresh per native call. Creating the engine
+    costs one capability probe, which is paid once per process and not on every call."""
+    _USE.started = monotonic_ns() // 1_000_000
+    key = (runtime, _ACTION_RUNTIME_MAX_WORK, _ACTION_RUNTIME_DEADLINE_MS)
+    engine = _ENGINES.get(key)
+    if engine is None:
+        with _ENGINES_LOCK:
+            engine = _ENGINES.get(key)
+            if engine is None:
+                engine = _new_action_engine(runtime)
+                _ENGINES[key] = engine
+    return engine
 
 
 def _load_action_runtime() -> Any | None:
@@ -154,7 +184,7 @@ def action_runtime_available() -> bool:
     if runtime is None:
         return False
     try:
-        engine = _new_action_engine(runtime)
+        engine = _engine_for(runtime)
     except Exception as error:
         if not _is_official_action_error(error):
             raise
@@ -186,7 +216,7 @@ def call_action_runtime(operation: str, request: dict[str, object]) -> dict[str,
             ],
         )
     try:
-        engine = _new_action_engine(runtime)
+        engine = _engine_for(runtime)
         result = getattr(runtime, operation)(engine, request)
     except Exception as error:
         if not _is_official_action_error(error):

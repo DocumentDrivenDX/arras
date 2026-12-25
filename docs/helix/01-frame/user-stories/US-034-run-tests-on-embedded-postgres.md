@@ -31,7 +31,7 @@ ddx:
 
 ## Context
 
-Local development and CI use PostgreSQL 18.6 through `pgserver-pg18`, brought in by `truss-toolkit[local]==0.0.45` in the dependency group `truss-test` (never a base or `dev` dependency). The tests are marked `truss` and run with `uv run --extra truss --group truss-test pytest -m truss`. Truss installs itself; the harness builds that install once as a template database and clones it for each case. Lakebase is the deployed target and is PostgreSQL 18.6.
+Local development and CI use PostgreSQL 18.6 through `pgserver-pg18`, brought in by `umf-truss[local]` (once `truss-toolkit[local]==0.0.45`) in the dependency group `truss-test` (never a base or `dev` dependency). The tests are marked `truss` and run with `uv run --extra truss --group truss-test pytest -m truss`. Truss installs itself; the harness builds that install once as a template database and clones it for each case. Lakebase is the deployed target and is PostgreSQL 18.6.
 
 ## Walkthrough
 

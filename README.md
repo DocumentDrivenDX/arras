@@ -17,7 +17,7 @@ Arras is embedded by host apps that supply their own identity and configuration.
 Beta (`0.x`).
 
 - **Tested in CI** (Linux, Python 3.11): the in-memory backends, the library, the console, operator and
-  schema surfaces, the MCP server, the UI, and the Truss adapter against a real PostgreSQL 18.6 (nightly and
+  schema surfaces, the MCP server, the UI, and the Truss adapter against a real PostgreSQL 18 (18.7 locally; nightly and
   on release).
 - **Experimental, not CI-tested:** the Ashlar adapter (`arras.adapters.ashlar`). It is incomplete, it has no
   host factory, and nothing in CI runs it against Unity Catalog. The feed from Truss to Ashlar is not built.
@@ -61,8 +61,8 @@ arras devhost --module examples/catalog/catalog.umf.json --seed examples/catalog
 pip install "arras[truss,umf]"
 ```
 
-The `devhost --truss` mode needs a local PostgreSQL 18.6 from the `pgserver-pg18` package, which is not yet
-on PyPI; see "Working on it".
+The `devhost --truss` mode needs a local PostgreSQL 18 from the `pgserver-pg18` package (`uv sync --group truss-test`),
+see "Working on it".
 
 ## Examples
 
@@ -85,7 +85,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright
 cd ui && npm ci && npm test                         # the UI unit tests
 ```
 
-- `pytest -m truss` runs the real-Truss suite on PostgreSQL 18.6; it needs `uv sync --group truss-test`
+- `pytest -m truss` runs the real-Truss suite on PostgreSQL 18 (18.7.0 from `pgserver-pg18`); it needs `uv sync --group truss-test`
   (`pgserver-pg18`, from `umf-truss[local]`).
 - The Weft parser checks (`tests/test_weft_parser.py` and others) skip when Weft is not installed; CI installs
   it through the `truss` extra and sets `ARRAS_REQUIRE_WEFT=1`.
@@ -256,7 +256,7 @@ The current source build's packed exports are locally verified; registry publica
 builds the Truss backend (reader and provider), with an install-or-verify `migrate()` and `configure_access()`.
 The host provides a per-person `ConnectionSource` (each call runs as the person, never a service identity) and,
 for `migrate` and `configure_access`, a separate trusted installing connection. The adapter is built against
-Truss on PostgreSQL 18.6; the extra pins the Truss release it is tested with. Truss's declared limits are
+Truss on PostgreSQL 18; the extra pins the Truss release it is tested with. Truss's declared limits are
 answered as `Unsupported` or a documented limit by the adapter (text search is `Unsupported`; the audit reads
 state their limits).
 
