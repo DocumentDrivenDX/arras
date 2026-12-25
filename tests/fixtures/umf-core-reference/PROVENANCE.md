@@ -1,11 +1,11 @@
 # Official UMF core reference corpus
 
 `current-conformance.json` is copied byte-for-byte from the public
-`DocumentDrivenDX/umf` repository at tag `umf-v0.5.4`, commit
-`53de049136c7e41b482d1a73665d031cd5fbaec6`. Its source path is
+`DocumentDrivenDX/umf` repository at tag `umf-v0.10.24`, commit
+`8d71759f3148075f436ba7f70ac97e2c019ea4f1`. Its source path is
 `fixtures/metamodel/current-conformance.json`; the source Git blob is
-`ac7a5c5947f85d5f31004a4b14b4003fd4a068d2`, and its SHA-256 is
-`bb008a98b8448050748e65f867e7863475ccad9501a5b9229ae9e6d336691544`.
+`b9eefe730e6a3066f07e5a28e100dd8ab17cfc2a`, and its SHA-256 is
+`0d6ef1ee2329009b192602b15442b1ae5e4df30784ae0fd20e71c589641768fb`.
 The file contains 139 cases for `umf.current-conformance/1` at core version
 `0.10.0`.
 
