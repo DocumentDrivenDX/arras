@@ -676,10 +676,11 @@ def test_candidate_bridge_prepares_frozen_source_inventory(
     ]
 
 
-def test_candidate_bridge_smoke_runs_materialize_admit_record_and_validate_candidate(
+def test_candidate_bridge_smoke_runs_materialize_and_validate_candidate(
     candidate_bridge_data: tuple[PreparedSetModule, dict[str, object]],
 ) -> None:
-    """The required check's one real-runtime pass over the three calls; the slow test covers the rest."""
+    """The required check's one real-runtime pass: prepare (the fixture), `materialize` and
+    `validate_candidate`, which runs the official record admission. The slow test covers the rest."""
     prepared, vectors = candidate_bridge_data
     identity = cast(dict[str, object], vectors["identity"])
     generated = cast(dict[str, object], vectors["generatedRequests"])
@@ -688,16 +689,7 @@ def test_candidate_bridge_smoke_runs_materialize_admit_record_and_validate_candi
     assert admitted.ref.key == "item-1"
     assert admitted.set_values == {identity["valueField"]: "ready"}
 
-    imported = _umf_actions.admit_record(
-        prepared,
-        {
-            "type": identity["record"],
-            "key": "item-1",
-            "properties": {identity["valueField"]: "ready"},
-        },
-    )
-    assert imported.ref == admitted.ref
-    _umf_actions.validate_candidate(prepared, dict(imported.properties))
+    _umf_actions.validate_candidate(prepared, {"item_id": "item-1", "label": "ready"})
 
 
 @pytest.mark.slow

@@ -34,6 +34,8 @@ jobs:
       - run: uv run --no-sync ruff check . && uv run --no-sync ruff format --check .
       - run: uv run --no-sync pyright
       - run: uv run --no-sync pytest -q -m 'not truss and not slow'
+        env:
+          ARRAS_REQUIRE_UMF_ACTIONS: "1"
 
   ui:
     name: UI tests
