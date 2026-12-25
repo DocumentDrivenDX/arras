@@ -15,7 +15,7 @@ ddx:
       kind: informed_by
 ---
 
-# US-034: Run Arras and its tests on a local PostgreSQL 18.6
+# US-034: Run Arras and its tests on a local PostgreSQL 18
 
 **Feature**: FEAT-006 — Embedding and Lifecycle
 **Feature Requirements**: EMB-05
@@ -31,7 +31,7 @@ ddx:
 
 ## Context
 
-Local development and CI use PostgreSQL 18.6 through `pgserver-pg18`, brought in by `umf-truss[local]` (once `truss-toolkit[local]==0.0.45`) in the dependency group `truss-test` (never a base or `dev` dependency). The tests are marked `truss` and run with `uv run --extra truss --group truss-test pytest -m truss`. Truss installs itself; the harness builds that install once as a template database and clones it for each case. Lakebase is the deployed target and is PostgreSQL 18.6.
+Local development and CI use PostgreSQL 18 through `pgserver-pg18`, brought in by `umf-truss[local]` (once `truss-toolkit[local]==0.0.45`) in the dependency group `truss-test` (never a base or `dev` dependency). The tests are marked `truss` and run with `uv run --extra truss --group truss-test pytest -m truss`. Truss installs itself; the harness builds that install once as a template database and clones it for each case. Lakebase is the deployed target, a PostgreSQL 18 release. The local server from `pgserver-pg18` is 18.7.0.
 
 ## Walkthrough
 
@@ -42,10 +42,10 @@ Local development and CI use PostgreSQL 18.6 through `pgserver-pg18`, brought in
 
 ## Acceptance Criteria
 
-- [ ] **US-034-AC1** — Given a local PostgreSQL 18.6, when Arras migrates it, then Truss is installed through its own install and the adapter reads and writes as a person.
+- [ ] **US-034-AC1** — Given a local PostgreSQL 18, when Arras migrates it, then Truss is installed through its own install and the adapter reads and writes as a person.
 - [ ] **US-034-AC2** — Given the test users, when they act, then a member of a module's role is served and a non-member is refused by the database.
 - [ ] **US-034-AC3** — Given a database cloned per case, when cases run one after another, then none sees another's data.
-- [ ] **US-034-AC4** — Given the pinned Truss release and PostgreSQL 18.6, when the `truss`-marked suite runs, then the conformance corpus passes at the adapter's declared capabilities and documented limits.
+- [ ] **US-034-AC4** — Given the pinned Truss release and PostgreSQL 18, when the `truss`-marked suite runs, then the conformance corpus passes at the adapter's declared capabilities and documented limits.
 
 ## Edge Cases
 
@@ -55,7 +55,7 @@ Local development and CI use PostgreSQL 18.6 through `pgserver-pg18`, brought in
 
 | Scenario | AC ID | Input / State | Action | Expected Result |
 |----------|-------|---------------|--------|-----------------|
-| Migrate | US-034-AC1 | Empty local PostgreSQL 18.6 | Migrate | Truss installed; the adapter works as a person |
+| Migrate | US-034-AC1 | Empty local PostgreSQL 18 | Migrate | Truss installed; the adapter works as a person |
 | Access | US-034-AC2 | A member and a non-member | Read the catalog | Served; refused |
 | Isolation | US-034-AC3 | Two cases in turn | Run both | The second world holds nothing of the first |
 | Corpus | US-034-AC4 | The pinned release | Run `-m truss` | Passes, with each limit pinned |
