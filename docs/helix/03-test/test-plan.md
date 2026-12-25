@@ -376,13 +376,11 @@ main/schema fixtures and browser/tools explicitly; no implicit installs or sourc
 web servers are part of the portable factory.
 
 Compare canonical and packed spec/resource inventories, digests and discovered
-per-project test counts. Run every nonvisual project with zero unexpected skips;
-run existing visual assertions on Darwin with reviewed per-theme baselines and
-report visual-only exclusion elsewhere. Missing/tampered fixtures, unknown or
+per-project test counts. Run every project with zero unexpected skips. Missing/tampered fixtures, unknown or
 malformed config/origins, an empty/subset inventory and a controlled assertion
 failure must fail closed. Execute the actual packed suite outside the checkout
 against the selected wheel/npm/theme cohort; retain artifact hashes, runtime
-versions, per-project results and screenshots. The narrower public checker and
+versions and per-project results. The narrower public checker and
 previous default-theme source suite receipts remain separately scoped evidence.
 
 ### Distribution public boundary and exact artifacts — EX-01

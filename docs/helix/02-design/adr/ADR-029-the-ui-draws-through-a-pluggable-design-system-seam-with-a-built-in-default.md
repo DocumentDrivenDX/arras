@@ -54,8 +54,7 @@ labels, descriptions, refs, busy/disabled/error and keyboard props are required.
 
 Check the actual themed browser and console widgets, not only a probe calling the
 provider hook. Run light/dark axe, applicable computed contrast/state pairs and
-keyboard/focus checks, plus noncolor CSS token validation. Use separate reviewed
-macOS visual baselines per theme and run nonvisual CI on Linux. The fixture uses
+keyboard/focus checks, plus noncolor CSS token validation. The fixture uses
 only public packed artifacts and neutral synthetic data. These checks qualify
 that exact theme/browser cohort; token presence alone does not establish contrast
 or accessibility. CONTRACT-005 owns the executable asset and acceptance boundary.
@@ -76,8 +75,7 @@ host wrapped in the consumer's theme/provider. Parameterize only explicit fixtur
 origins, resource paths, expected Brand/surfaces and per-theme output/baselines;
 retain assertions rather than inventing a selector/callback test language.
 Production imports remain free of optional Playwright/Node tooling. Qualify the
-actual packed overlay with all nonvisual projects and reviewed Darwin theme
-baselines; Linux skips only visual comparison. No checkout-only or narrower-checker
+actual packed overlay with all projects. No checkout-only or narrower-checker
 result is counted as this portable full-suite proof.
 
 ## Alternatives

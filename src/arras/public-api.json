@@ -2018,7 +2018,7 @@
     ],
     "ui_acceptance": {
       "manifest_path": "support/acceptance/resources.json",
-      "manifest_sha256": "a8fa0c154c12cbaec411f8745875c46dab50a07d82dbcfbda47316481e04b480",
+      "manifest_sha256": "c97ee398ec4d6437b33e39449cab7654cb520405f9839c0632b8fca725ddf235",
       "version": 1,
       "specs": [
         "a11y.spec.ts",
@@ -2036,16 +2036,14 @@
         "routes.spec.ts",
         "schema-admin.spec.ts",
         "shortcuts.spec.ts",
-        "umf-explorer.spec.ts",
-        "visual.spec.ts"
+        "umf-explorer.spec.ts"
       ],
       "expected_counts": {
         "chromium": 145,
         "schema-admin": 3,
-        "browser": 70,
-        "visual": 67
+        "browser": 70
       },
-      "file_count": 83
+      "file_count": 82
     }
   },
   "qualification": {

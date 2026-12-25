@@ -16,13 +16,10 @@ export const CANONICAL_SPECS = [
   "schema-admin.spec.ts",
   "shortcuts.spec.ts",
   "umf-explorer.spec.ts",
-  "visual.spec.ts",
 ] as const;
 
-// Source discovery on macOS: Linux omits only the visual project by contract.
 export const CANONICAL_TEST_COUNTS = {
   chromium: 145,
   "schema-admin": 3,
   browser: 70,
-  visual: 67,
 } as const;

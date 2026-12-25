@@ -12,7 +12,6 @@ type Runtime = {
     logo?: string;
   };
   expectedSurface: { light: string; dark: string };
-  baselineDir?: string;
   hostAppearanceProvider?: boolean;
 };
 

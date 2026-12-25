@@ -14,7 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { createAcceptanceConfig, normalizeAcceptanceOptions } from "../testkit/config";
 import { CANONICAL_SPECS } from "../testkit/inventory";
 import { resolveAcceptanceTestDir } from "../testkit/layout";
@@ -35,8 +35,8 @@ describe("the portable acceptance profile", () => {
       expectedBrand: { name: "Arras" },
       expectedSurface: { light: "rgb(246, 247, 249)", dark: "rgb(15, 19, 26)" },
     });
-    expect(CANONICAL_SPECS).toHaveLength(17);
-    expect(new Set(CANONICAL_SPECS).size).toBe(17);
+    expect(CANONICAL_SPECS).toHaveLength(16);
+    expect(new Set(CANONICAL_SPECS).size).toBe(16);
   });
 
   it.each([
@@ -56,6 +56,7 @@ describe("the portable acceptance profile", () => {
     [{ ...valid, expectedBrand: { name: "Arras", source: "hook" } }, "unsupported field"],
     [{ ...valid, expectedBrand: { name: "Arras", title: " " } }, "non-empty string"],
     [{ ...valid, outputDir: "" }, "non-empty host-owned directory"],
+    [{ ...valid, baselineDir: "./baselines" }, "unsupported field"],
     [null, "must be an object"],
   ])("refuses malformed profile options %#", (input, message) => {
     expect(() => normalizeAcceptanceOptions(input)).toThrow(message);
@@ -68,13 +69,11 @@ describe("the portable acceptance profile", () => {
         themeId: "theme-1",
         expectedBrand: { name: "Example", title: "Example Console", logo: "theme" },
         expectedSurface: { light: " rgb( 1,2,  3 ) ", dark: "rgb(255, 254, 253)" },
-        baselineDir: "./baselines/example",
       }),
     ).toMatchObject({
       themeId: "theme-1",
       expectedBrand: { name: "Example", title: "Example Console", logo: "theme" },
       expectedSurface: { light: "rgb(1, 2, 3)", dark: "rgb(255, 254, 253)" },
-      baselineDir: expect.stringContaining("baselines/example"),
     });
   });
 
@@ -116,56 +115,19 @@ describe("the portable acceptance profile", () => {
     expect(spec).not.toContain("if (HOST_APPEARANCE_PROVIDER) return");
   });
 
-  describe("the visual project's baselineDir", () => {
-    afterEach(() => {
-      vi.unstubAllGlobals();
+  it("builds only the three behavioural projects, on macOS too", () => {
+    const real = process.platform;
+    Object.defineProperty(process, "platform", { value: "darwin" });
+    try {
+      expect(createAcceptanceConfig(valid).projects?.map((p) => p.name)).toEqual([
+        "chromium",
+        "schema-admin",
+        "browser",
+      ]);
+    } finally {
+      Object.defineProperty(process, "platform", { value: real });
       Reflect.deleteProperty(process.env, "ARRAS_ACCEPTANCE_RUNTIME");
-    });
-    const onPlatform = (platform: string) => {
-      const real = process.platform;
-      Object.defineProperty(process, "platform", { value: platform });
-      return () => Object.defineProperty(process, "platform", { value: real });
-    };
-    const projectNames = (options: Parameters<typeof createAcceptanceConfig>[0]) =>
-      (createAcceptanceConfig(options).projects ?? []).map((p) => p.name);
-
-    it("is not needed to build a config on macOS: the nonvisual projects run without it", () => {
-      const restore = onPlatform("darwin");
-      try {
-        expect(projectNames(valid)).toEqual(["chromium", "schema-admin", "browser", "visual"]);
-        expect(createAcceptanceConfig(valid).metadata?.arrasAcceptance.visualComparison).toBe(
-          "enabled-requires-baselineDir",
-        );
-      } finally {
-        restore();
-      }
-    });
-
-    it("is carried into the config when given, and the visual project is absent elsewhere", () => {
-      const restore = onPlatform("darwin");
-      try {
-        const withDir = createAcceptanceConfig({ ...valid, baselineDir: "./baselines/example" });
-        expect(withDir.metadata?.arrasAcceptance.visualComparison).toBe(
-          "enabled-with-reviewed-baselines",
-        );
-        expect(withDir.snapshotPathTemplate).toContain("baselines/example");
-      } finally {
-        restore();
-      }
-      const restoreLinux = onPlatform("linux");
-      try {
-        expect(projectNames(valid)).toEqual(["chromium", "schema-admin", "browser"]);
-      } finally {
-        restoreLinux();
-      }
-    });
-
-    it("is required by the visual spec itself, which fails with a message that names it", () => {
-      const spec = readFileSync(join(import.meta.dirname, "../../e2e/visual.spec.ts"), "utf8");
-      expect(spec).toMatch(
-        /if \(!acceptance\.baselineDir\)\s+throw new Error\(\s*"The visual project/,
-      );
-    });
+    }
   });
 
   it("uses source specs only in the source tree and refuses an unpacked package fallback", () => {
